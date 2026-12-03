@@ -8,16 +8,32 @@
  * about this week's work while "All time" shows everything.
  */
 
-export type RangeKey = "today" | "week" | "month" | "quarter" | "year" | "all";
+export type RangeKey =
+  | "today"
+  | "yesterday"
+  | "week"
+  | "last-week"
+  | "month"
+  | "quarter"
+  | "year"
+  | "all";
 
 export interface RangeOption {
   key: RangeKey;
   label: string;
 }
 
+/**
+ * Offered newest-first, each closed period directly under the open one it
+ * follows: a finished day under today, a finished week under this week. That
+ * pairing is the point of the two closed periods — "Today" answers what is
+ * happening, "Yesterday" answers what was done, and the same for the week.
+ */
 export const RANGE_OPTIONS: RangeOption[] = [
   { key: "today", label: "Today" },
+  { key: "yesterday", label: "Yesterday" },
   { key: "week", label: "This week" },
+  { key: "last-week", label: "Last week" },
   { key: "month", label: "This month" },
   { key: "quarter", label: "This quarter" },
   { key: "year", label: "This year" },
@@ -43,11 +59,25 @@ export function rangeBounds(key: RangeKey, now: Date = new Date()): Bounds | nul
       start = new Date(y, m, d);
       end = new Date(y, m, d + 1);
       break;
+    case "yesterday":
+      // Ends where "today" begins, so the two never overlap and nothing
+      // between them is lost. Date() normalises d - 1 across month and year
+      // boundaries, so the 1st of a month resolves to the last of the previous.
+      start = new Date(y, m, d - 1);
+      end = new Date(y, m, d);
+      break;
     case "week": {
       // Week starts Monday (getDay(): 0 = Sunday → shift to Monday-indexed).
       const dow = (now.getDay() + 6) % 7;
       start = new Date(y, m, d - dow);
       end = new Date(y, m, d - dow + 7);
+      break;
+    }
+    case "last-week": {
+      // The seven days before this week's Monday, ending where it begins.
+      const dow = (now.getDay() + 6) % 7;
+      start = new Date(y, m, d - dow - 7);
+      end = new Date(y, m, d - dow);
       break;
     }
     case "month":
