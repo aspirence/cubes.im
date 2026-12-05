@@ -11,7 +11,7 @@ import {
   theme,
 } from "antd";
 import type { ColumnsType } from "antd/es/table";
-import { DownloadOutlined } from "@ant-design/icons";
+import { DownloadOutlined, FilePdfOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 import { EChart, CHART_FONT, CHART_PALETTE } from "@/features/home/echart";
 import { useAuth } from "@/features/auth/use-auth";
@@ -20,6 +20,8 @@ import {
   useTeamMembers,
 } from "@/features/team-members/use-team-members";
 import { useTimeAnalytics } from "@/features/time/use-time-analytics";
+import { downloadTimeReportPdf } from "@/features/reporting/time-report-pdf";
+import { useActiveTeam } from "@/features/teams/use-teams";
 import { formatSeconds } from "@/features/time/use-time";
 import { useTaskDrawer } from "@/store/task-drawer-store";
 import { T } from "../_lib/tokens";
@@ -104,6 +106,7 @@ export default function ReportingTimeAnalyticsPage() {
   const { user } = useAuth();
   const isTeamAdmin = useIsTeamAdmin();
   const { data: members } = useTeamMembers();
+  const { data: activeTeam } = useActiveTeam();
   const openTask = useTaskDrawer((s) => s.open);
 
   // null = "everyone" — meaningful only for admins; the server forces
@@ -126,6 +129,31 @@ export default function ReportingTimeAnalyticsPage() {
   const logs = useMemo(() => data ?? [], [data]);
 
   const everyoneView = isTeamAdmin && memberId === null;
+
+  /* ------------------------------------------------------------ PDF report */
+
+  const [pdfBusy, setPdfBusy] = useState(false);
+
+  // jsPDF is ~400 KB, so the report module is imported only when asked for.
+  // The rows handed over are the ones already on screen, so the PDF can never
+  // show a window, a member or a scope the page is not showing.
+  const handleDownloadPdf = async () => {
+    setPdfBusy(true);
+    try {
+      await downloadTimeReportPdf({
+        teamName: activeTeam?.name ?? "Workspace",
+        generatedBy: user?.user_metadata?.name ?? user?.email ?? "—",
+        from: from ?? null,
+        to: to ?? null,
+        memberName: memberId
+          ? (members?.find((m) => m.user?.id === memberId)?.user?.name ?? null)
+          : null,
+        rows: logs,
+      });
+    } finally {
+      setPdfBusy(false);
+    }
+  };
 
   /* -------------------------------------------------------------- KPIs */
 
@@ -551,6 +579,21 @@ export default function ReportingTimeAnalyticsPage() {
             >
               Export CSV
             </Button>
+            {/* Admins only: the report names every member and ranks them, which
+                is the team's picture rather than the viewer's own. The data
+                behind it is server-scoped either way. */}
+            {isTeamAdmin ? (
+              <Button
+                type="primary"
+                icon={<FilePdfOutlined />}
+                loading={pdfBusy}
+                onClick={handleDownloadPdf}
+                disabled={logs.length === 0}
+                style={{ height: 34 }}
+              >
+                Download PDF
+              </Button>
+            ) : null}
           </Space>
         }
       />
