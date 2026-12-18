@@ -34,6 +34,2200 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_management_approvals: {
+        Row: {
+          days: number | null
+          decided_at: string | null
+          decided_by: string | null
+          detail: string
+          employee_id: string
+          from_date: string | null
+          id: string
+          l1_at: string | null
+          l1_by: string | null
+          l1_status: string
+          l2_at: string | null
+          l2_by: string | null
+          l2_status: string
+          leave_type_id: string | null
+          mode: string
+          raised_at: string
+          reason: string
+          request_type: string
+          status: string
+          team_id: string
+          to_date: string | null
+        }
+        Insert: {
+          days?: number | null
+          decided_at?: string | null
+          decided_by?: string | null
+          detail?: string
+          employee_id: string
+          from_date?: string | null
+          id?: string
+          l1_at?: string | null
+          l1_by?: string | null
+          l1_status?: string
+          l2_at?: string | null
+          l2_by?: string | null
+          l2_status?: string
+          leave_type_id?: string | null
+          mode?: string
+          raised_at?: string
+          reason?: string
+          request_type: string
+          status?: string
+          team_id: string
+          to_date?: string | null
+        }
+        Update: {
+          days?: number | null
+          decided_at?: string | null
+          decided_by?: string | null
+          detail?: string
+          employee_id?: string
+          from_date?: string | null
+          id?: string
+          l1_at?: string | null
+          l1_by?: string | null
+          l1_status?: string
+          l2_at?: string | null
+          l2_by?: string | null
+          l2_status?: string
+          leave_type_id?: string | null
+          mode?: string
+          raised_at?: string
+          reason?: string
+          request_type?: string
+          status?: string
+          team_id?: string
+          to_date?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_approvals_l1_by_fk"
+            columns: ["l1_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_approvals_l2_by_fk"
+            columns: ["l2_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_approvals_leave_type_fk"
+            columns: ["leave_type_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_leave_types"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_approvals_decided_by_fk"
+            columns: ["decided_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_approvals_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_approvals_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_arrears: {
+        Row: {
+          amount: number
+          created_at: string
+          employee_id: string
+          id: string
+          note: string
+          paid_on: string | null
+          period_month: string
+          status: string
+          team_id: string
+        }
+        Insert: {
+          amount?: number
+          created_at?: string
+          employee_id: string
+          id?: string
+          note?: string
+          paid_on?: string | null
+          period_month: string
+          status?: string
+          team_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          employee_id?: string
+          id?: string
+          note?: string
+          paid_on?: string | null
+          period_month?: string
+          status?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_arrears_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_arrears_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_attendance_overrides: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          employee_id: string
+          id: string
+          note: string
+          on_date: string
+          status: string
+          team_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          employee_id: string
+          id?: string
+          note?: string
+          on_date: string
+          status: string
+          team_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          employee_id?: string
+          id?: string
+          note?: string
+          on_date?: string
+          status?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_attendance_overrides_created_by_fk"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_attendance_overrides_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_attendance_overrides_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_attendance_permissions: {
+        Row: {
+          auto_punch_out: boolean
+          employee_id: string
+          geo_punch: boolean
+          manual_entry: boolean
+          mobile_punch: boolean
+          overtime: boolean
+          team_id: string
+        }
+        Insert: {
+          auto_punch_out?: boolean
+          employee_id: string
+          geo_punch?: boolean
+          manual_entry?: boolean
+          mobile_punch?: boolean
+          overtime?: boolean
+          team_id: string
+        }
+        Update: {
+          auto_punch_out?: boolean
+          employee_id?: string
+          geo_punch?: boolean
+          manual_entry?: boolean
+          mobile_punch?: boolean
+          overtime?: boolean
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_attendance_permissions_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_attendance_permissions_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_bgv: {
+        Row: {
+          agency: string
+          completed_on: string | null
+          employee_id: string
+          remark: string
+          requested_on: string | null
+          status: string
+          team_id: string
+        }
+        Insert: {
+          agency?: string
+          completed_on?: string | null
+          employee_id: string
+          remark?: string
+          requested_on?: string | null
+          status?: string
+          team_id: string
+        }
+        Update: {
+          agency?: string
+          completed_on?: string | null
+          employee_id?: string
+          remark?: string
+          requested_on?: string | null
+          status?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_bgv_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_bgv_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_branches: {
+        Row: {
+          address: string
+          city: string
+          created_at: string
+          id: string
+          is_master: boolean
+          latitude: number | null
+          longitude: number | null
+          name: string
+          radius_m: number
+          team_id: string
+        }
+        Insert: {
+          address?: string
+          city?: string
+          created_at?: string
+          id?: string
+          is_master?: boolean
+          latitude?: number | null
+          longitude?: number | null
+          name: string
+          radius_m?: number
+          team_id: string
+        }
+        Update: {
+          address?: string
+          city?: string
+          created_at?: string
+          id?: string
+          is_master?: boolean
+          latitude?: number | null
+          longitude?: number | null
+          name?: string
+          radius_m?: number
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_branches_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_departments: {
+        Row: {
+          code: string
+          created_at: string
+          head: string
+          id: string
+          name: string
+          team_id: string
+        }
+        Insert: {
+          code?: string
+          created_at?: string
+          head?: string
+          id?: string
+          name: string
+          team_id: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          head?: string
+          id?: string
+          name?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_departments_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_designations: {
+        Row: {
+          created_at: string
+          department_id: string | null
+          id: string
+          level: string
+          name: string
+          team_id: string
+        }
+        Insert: {
+          created_at?: string
+          department_id?: string | null
+          id?: string
+          level?: string
+          name: string
+          team_id: string
+        }
+        Update: {
+          created_at?: string
+          department_id?: string | null
+          id?: string
+          level?: string
+          name?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_designations_dept_fk"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_designations_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_devices: {
+        Row: {
+          branch_id: string | null
+          capacity: number
+          created_at: string
+          device_type: string
+          id: string
+          ip: string
+          last_punch_at: string | null
+          last_sync_at: string | null
+          mac: string
+          mode: string
+          model: string
+          name: string
+          note: string
+          port: number
+          push_token_hash: string
+          push_token_set_at: string | null
+          serial: string
+          status: string
+          team_id: string
+        }
+        Insert: {
+          branch_id?: string | null
+          capacity?: number
+          created_at?: string
+          device_type?: string
+          id?: string
+          ip?: string
+          last_punch_at?: string | null
+          last_sync_at?: string | null
+          mac?: string
+          mode?: string
+          model?: string
+          name: string
+          note?: string
+          port?: number
+          push_token_hash?: string
+          push_token_set_at?: string | null
+          serial: string
+          status?: string
+          team_id: string
+        }
+        Update: {
+          branch_id?: string | null
+          capacity?: number
+          created_at?: string
+          device_type?: string
+          id?: string
+          ip?: string
+          last_punch_at?: string | null
+          last_sync_at?: string | null
+          mac?: string
+          mode?: string
+          model?: string
+          name?: string
+          note?: string
+          port?: number
+          push_token_hash?: string
+          push_token_set_at?: string | null
+          serial?: string
+          status?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_devices_branch_fk"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_devices_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_employee_details: {
+        Row: {
+          aadhaar_last4: string
+          account_name: string
+          account_number: string
+          bank_branch: string
+          bank_name: string
+          basic_pct: number | null
+          blood_group: string
+          confirmation_date: string | null
+          contract_end: string | null
+          conveyance: number
+          created_at: string
+          current_address: string
+          dob: string | null
+          document_remark: string
+          driving_licence: string
+          emergency_address: string
+          emergency_alt_mobile: string
+          emergency_mobile: string
+          emergency_name: string
+          emergency_relation: string
+          employee_id: string
+          employment_type: string
+          esi_applicable: boolean
+          esi_number: string
+          father_name: string
+          gender: string
+          hra_pct: number | null
+          ifsc: string
+          marital_status: string
+          medical_allowance: number
+          mother_name: string
+          official_email: string
+          pan: string
+          passport_number: string
+          permanent_address: string
+          personal_email: string
+          pf_applicable: boolean
+          pf_number: string
+          pt_applicable: boolean
+          reference_company: string
+          reference_email: string
+          reference_mobile: string
+          reference_name: string
+          reference_relation: string
+          reference_remark: string
+          reporting_manager: string
+          salary_mode: string
+          special_allowance: number
+          spouse_name: string
+          team_id: string
+          uan: string
+          updated_at: string
+          upi_id: string
+          work_location: string
+        }
+        Insert: {
+          aadhaar_last4?: string
+          account_name?: string
+          account_number?: string
+          bank_branch?: string
+          bank_name?: string
+          basic_pct?: number | null
+          blood_group?: string
+          confirmation_date?: string | null
+          contract_end?: string | null
+          conveyance?: number
+          created_at?: string
+          current_address?: string
+          dob?: string | null
+          document_remark?: string
+          driving_licence?: string
+          emergency_address?: string
+          emergency_alt_mobile?: string
+          emergency_mobile?: string
+          emergency_name?: string
+          emergency_relation?: string
+          employee_id: string
+          employment_type?: string
+          esi_applicable?: boolean
+          esi_number?: string
+          father_name?: string
+          gender?: string
+          hra_pct?: number | null
+          ifsc?: string
+          marital_status?: string
+          medical_allowance?: number
+          mother_name?: string
+          official_email?: string
+          pan?: string
+          passport_number?: string
+          permanent_address?: string
+          personal_email?: string
+          pf_applicable?: boolean
+          pf_number?: string
+          pt_applicable?: boolean
+          reference_company?: string
+          reference_email?: string
+          reference_mobile?: string
+          reference_name?: string
+          reference_relation?: string
+          reference_remark?: string
+          reporting_manager?: string
+          salary_mode?: string
+          special_allowance?: number
+          spouse_name?: string
+          team_id: string
+          uan?: string
+          updated_at?: string
+          upi_id?: string
+          work_location?: string
+        }
+        Update: {
+          aadhaar_last4?: string
+          account_name?: string
+          account_number?: string
+          bank_branch?: string
+          bank_name?: string
+          basic_pct?: number | null
+          blood_group?: string
+          confirmation_date?: string | null
+          contract_end?: string | null
+          conveyance?: number
+          created_at?: string
+          current_address?: string
+          dob?: string | null
+          document_remark?: string
+          driving_licence?: string
+          emergency_address?: string
+          emergency_alt_mobile?: string
+          emergency_mobile?: string
+          emergency_name?: string
+          emergency_relation?: string
+          employee_id?: string
+          employment_type?: string
+          esi_applicable?: boolean
+          esi_number?: string
+          father_name?: string
+          gender?: string
+          hra_pct?: number | null
+          ifsc?: string
+          marital_status?: string
+          medical_allowance?: number
+          mother_name?: string
+          official_email?: string
+          pan?: string
+          passport_number?: string
+          permanent_address?: string
+          personal_email?: string
+          pf_applicable?: boolean
+          pf_number?: string
+          pt_applicable?: boolean
+          reference_company?: string
+          reference_email?: string
+          reference_mobile?: string
+          reference_name?: string
+          reference_relation?: string
+          reference_remark?: string
+          reporting_manager?: string
+          salary_mode?: string
+          special_allowance?: number
+          spouse_name?: string
+          team_id?: string
+          uan?: string
+          updated_at?: string
+          upi_id?: string
+          work_location?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_employee_details_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: true
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_employee_details_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_employees: {
+        Row: {
+          active: boolean
+          branch_id: string | null
+          created_at: string
+          ctc: number
+          department_id: string | null
+          designation: string
+          doj: string | null
+          email: string
+          emp_code: string
+          exit_date: string | null
+          exit_reason: string
+          fingerprint: boolean
+          id: string
+          is_placeholder: boolean
+          mobile: string
+          name: string
+          shift_id: string | null
+          status: string
+          team_id: string
+          team_member_id: string | null
+          updated_at: string
+          week_offs: number[]
+        }
+        Insert: {
+          branch_id?: string | null
+          created_at?: string
+          ctc?: number
+          department_id?: string | null
+          designation?: string
+          doj?: string | null
+          email?: string
+          emp_code: string
+          exit_date?: string | null
+          exit_reason?: string
+          fingerprint?: boolean
+          id?: string
+          is_placeholder?: boolean
+          mobile?: string
+          name: string
+          shift_id?: string | null
+          status?: string
+          team_id: string
+          team_member_id?: string | null
+          updated_at?: string
+          week_offs?: number[]
+        }
+        Update: {
+          branch_id?: string | null
+          created_at?: string
+          ctc?: number
+          department_id?: string | null
+          designation?: string
+          doj?: string | null
+          email?: string
+          emp_code?: string
+          exit_date?: string | null
+          exit_reason?: string
+          fingerprint?: boolean
+          id?: string
+          is_placeholder?: boolean
+          mobile?: string
+          name?: string
+          shift_id?: string | null
+          status?: string
+          team_id?: string
+          team_member_id?: string | null
+          updated_at?: string
+          week_offs?: number[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_employees_branch_fk"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_employees_dept_fk"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_employees_member_fk"
+            columns: ["team_member_id"]
+            isOneToOne: false
+            referencedRelation: "team_members"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_employees_shift_fk"
+            columns: ["shift_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_shifts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_employees_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_enrollments: {
+        Row: {
+          card: string
+          created_at: string
+          device_id: string
+          employee_id: string
+          enroll_id: string
+          enrolled: boolean
+          enrolled_on: string | null
+          fingers: number
+          id: string
+          note: string
+          quality: string
+          team_id: string
+        }
+        Insert: {
+          card?: string
+          created_at?: string
+          device_id: string
+          employee_id: string
+          enroll_id: string
+          enrolled?: boolean
+          enrolled_on?: string | null
+          fingers?: number
+          id?: string
+          note?: string
+          quality?: string
+          team_id: string
+        }
+        Update: {
+          card?: string
+          created_at?: string
+          device_id?: string
+          employee_id?: string
+          enroll_id?: string
+          enrolled?: boolean
+          enrolled_on?: string | null
+          fingers?: number
+          id?: string
+          note?: string
+          quality?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_enrollments_device_fk"
+            columns: ["device_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_devices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_enrollments_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_enrollments_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_gratuity: {
+        Row: {
+          amount: number
+          as_of: string
+          created_at: string
+          employee_id: string
+          id: string
+          note: string
+          paid_on: string | null
+          status: string
+          team_id: string
+        }
+        Insert: {
+          amount?: number
+          as_of?: string
+          created_at?: string
+          employee_id: string
+          id?: string
+          note?: string
+          paid_on?: string | null
+          status?: string
+          team_id: string
+        }
+        Update: {
+          amount?: number
+          as_of?: string
+          created_at?: string
+          employee_id?: string
+          id?: string
+          note?: string
+          paid_on?: string | null
+          status?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_gratuity_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_gratuity_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_holiday_assignments: {
+        Row: {
+          employee_id: string
+          team_id: string
+          template_id: string
+        }
+        Insert: {
+          employee_id: string
+          team_id: string
+          template_id: string
+        }
+        Update: {
+          employee_id?: string
+          team_id?: string
+          template_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_holiday_assignments_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_holiday_assignments_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_holiday_assignments_template_fk"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_holiday_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_holiday_templates: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          note: string
+          team_id: string
+          updated_at: string | null
+          year: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          note?: string
+          team_id: string
+          updated_at?: string | null
+          year: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          note?: string
+          team_id?: string
+          updated_at?: string | null
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_holiday_templates_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_holidays: {
+        Row: {
+          id: string
+          month_day: string
+          name: string
+          team_id: string
+          template_id: string | null
+        }
+        Insert: {
+          id?: string
+          month_day: string
+          name: string
+          team_id: string
+          template_id?: string | null
+        }
+        Update: {
+          id?: string
+          month_day?: string
+          name?: string
+          team_id?: string
+          template_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_holidays_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_holidays_template_fk"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_holiday_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_leave_assignments: {
+        Row: {
+          assigned_at: string
+          employee_id: string
+          team_id: string
+          template_id: string
+        }
+        Insert: {
+          assigned_at?: string
+          employee_id: string
+          team_id: string
+          template_id: string
+        }
+        Update: {
+          assigned_at?: string
+          employee_id?: string
+          team_id?: string
+          template_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_leave_assignments_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: true
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_leave_assignments_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_leave_assignments_template_fk"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_leave_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_leave_balances: {
+        Row: {
+          adjusted: number
+          allotted: number
+          carried_in: number
+          employee_id: string
+          leave_type_id: string
+          team_id: string
+          updated_at: string
+          used: number
+          year: number
+        }
+        Insert: {
+          adjusted?: number
+          allotted?: number
+          carried_in?: number
+          employee_id: string
+          leave_type_id: string
+          team_id: string
+          updated_at?: string
+          used?: number
+          year: number
+        }
+        Update: {
+          adjusted?: number
+          allotted?: number
+          carried_in?: number
+          employee_id?: string
+          leave_type_id?: string
+          team_id?: string
+          updated_at?: string
+          used?: number
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_leave_balances_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_leave_balances_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_leave_balances_type_fk"
+            columns: ["leave_type_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_leave_types"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_leave_ledger: {
+        Row: {
+          actor_id: string | null
+          days: number
+          employee_id: string
+          happened_at: string
+          id: string
+          kind: string
+          leave_type_id: string
+          note: string
+          team_id: string
+          year: number
+        }
+        Insert: {
+          actor_id?: string | null
+          days: number
+          employee_id: string
+          happened_at?: string
+          id?: string
+          kind: string
+          leave_type_id: string
+          note?: string
+          team_id: string
+          year: number
+        }
+        Update: {
+          actor_id?: string | null
+          days?: number
+          employee_id?: string
+          happened_at?: string
+          id?: string
+          kind?: string
+          leave_type_id?: string
+          note?: string
+          team_id?: string
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_leave_ledger_actor_fk"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_leave_ledger_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_leave_ledger_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_leave_ledger_type_fk"
+            columns: ["leave_type_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_leave_types"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_leave_template_items: {
+        Row: {
+          annual_days: number
+          id: string
+          leave_type_id: string
+          team_id: string
+          template_id: string
+        }
+        Insert: {
+          annual_days?: number
+          id?: string
+          leave_type_id: string
+          team_id: string
+          template_id: string
+        }
+        Update: {
+          annual_days?: number
+          id?: string
+          leave_type_id?: string
+          team_id?: string
+          template_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_leave_template_items_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_leave_template_items_template_fk"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_leave_templates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_leave_template_items_type_fk"
+            columns: ["leave_type_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_leave_types"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_leave_templates: {
+        Row: {
+          created_at: string
+          id: string
+          is_system: boolean
+          name: string
+          note: string
+          team_id: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_system?: boolean
+          name: string
+          note?: string
+          team_id: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_system?: boolean
+          name?: string
+          note?: string
+          team_id?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_leave_templates_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_leave_types: {
+        Row: {
+          annual_days: number
+          carry_expiry_months: number
+          carry_forward: boolean
+          carry_max: number | null
+          code: string
+          created_at: string
+          encashable: boolean
+          id: string
+          name: string
+          paid: boolean
+          team_id: string
+          updated_at: string
+        }
+        Insert: {
+          annual_days?: number
+          carry_expiry_months?: number
+          carry_forward?: boolean
+          carry_max?: number | null
+          code: string
+          created_at?: string
+          encashable?: boolean
+          id?: string
+          name: string
+          paid?: boolean
+          team_id: string
+          updated_at?: string
+        }
+        Update: {
+          annual_days?: number
+          carry_expiry_months?: number
+          carry_forward?: boolean
+          carry_max?: number | null
+          code?: string
+          created_at?: string
+          encashable?: boolean
+          id?: string
+          name?: string
+          paid?: boolean
+          team_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_leave_types_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_loan_debits: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          loan_id: string
+          note: string
+          paid_on: string
+          team_id: string
+        }
+        Insert: {
+          amount?: number
+          created_at?: string
+          id?: string
+          loan_id: string
+          note?: string
+          paid_on?: string
+          team_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          loan_id?: string
+          note?: string
+          paid_on?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_loan_debits_loan_fk"
+            columns: ["loan_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_loans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_loan_debits_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_loans: {
+        Row: {
+          amount: number
+          closed_on: string | null
+          created_at: string
+          emi: number
+          employee_id: string
+          id: string
+          kind: string
+          note: string
+          started_on: string | null
+          status: string
+          team_id: string
+          tenure_months: number
+        }
+        Insert: {
+          amount?: number
+          closed_on?: string | null
+          created_at?: string
+          emi?: number
+          employee_id: string
+          id?: string
+          kind?: string
+          note?: string
+          started_on?: string | null
+          status?: string
+          team_id: string
+          tenure_months?: number
+        }
+        Update: {
+          amount?: number
+          closed_on?: string | null
+          created_at?: string
+          emi?: number
+          employee_id?: string
+          id?: string
+          kind?: string
+          note?: string
+          started_on?: string | null
+          status?: string
+          team_id?: string
+          tenure_months?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_loans_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_loans_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_payroll_assignments: {
+        Row: {
+          employee_id: string
+          group_id: string
+          team_id: string
+        }
+        Insert: {
+          employee_id: string
+          group_id: string
+          team_id: string
+        }
+        Update: {
+          employee_id?: string
+          group_id?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_payroll_assignments_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_payroll_assignments_group_fk"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_payroll_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_payroll_assignments_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_payroll_groups: {
+        Row: {
+          basic_pct: number
+          created_at: string
+          cycle: string
+          hourly_rate: number | null
+          id: string
+          is_default: boolean
+          name: string
+          pay_day: number
+          payroll_type: string
+          pf_applicable: boolean
+          pt_applicable: boolean
+          team_id: string
+          updated_at: string
+        }
+        Insert: {
+          basic_pct?: number
+          created_at?: string
+          cycle?: string
+          hourly_rate?: number | null
+          id?: string
+          is_default?: boolean
+          name: string
+          pay_day?: number
+          payroll_type?: string
+          pf_applicable?: boolean
+          pt_applicable?: boolean
+          team_id: string
+          updated_at?: string
+        }
+        Update: {
+          basic_pct?: number
+          created_at?: string
+          cycle?: string
+          hourly_rate?: number | null
+          id?: string
+          is_default?: boolean
+          name?: string
+          pay_day?: number
+          payroll_type?: string
+          pf_applicable?: boolean
+          pt_applicable?: boolean
+          team_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_payroll_groups_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_payroll_runs: {
+        Row: {
+          created_at: string
+          deductions: number
+          earned_gross: number
+          employees: number
+          finalized: boolean
+          finalized_at: string | null
+          finalized_by: string | null
+          group_id: string | null
+          id: string
+          net_payable: number
+          paid_amount: number | null
+          paid_by: string | null
+          paid_on: string | null
+          period_from: string | null
+          period_month: string
+          period_to: string | null
+          team_id: string
+        }
+        Insert: {
+          created_at?: string
+          deductions?: number
+          earned_gross?: number
+          employees?: number
+          finalized?: boolean
+          finalized_at?: string | null
+          finalized_by?: string | null
+          group_id?: string | null
+          id?: string
+          net_payable?: number
+          paid_amount?: number | null
+          paid_by?: string | null
+          paid_on?: string | null
+          period_from?: string | null
+          period_month: string
+          period_to?: string | null
+          team_id: string
+        }
+        Update: {
+          created_at?: string
+          deductions?: number
+          earned_gross?: number
+          employees?: number
+          finalized?: boolean
+          finalized_at?: string | null
+          finalized_by?: string | null
+          group_id?: string | null
+          id?: string
+          net_payable?: number
+          paid_amount?: number | null
+          paid_by?: string | null
+          paid_on?: string | null
+          period_from?: string | null
+          period_month?: string
+          period_to?: string | null
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_payroll_runs_finalized_by_fk"
+            columns: ["finalized_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_payroll_runs_group_fk"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_payroll_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_payroll_runs_paid_by_fk"
+            columns: ["paid_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_payroll_runs_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_payslips: {
+        Row: {
+          absent_days: number
+          basic: number
+          earned_gross: number
+          employee_id: string
+          gross: number
+          hra: number
+          id: string
+          lwp_days: number
+          net_pay: number
+          paid_days: number
+          pf: number
+          present_days: number
+          pt: number
+          run_id: string
+          special: number
+          team_id: string
+          worked_hours: number
+        }
+        Insert: {
+          absent_days?: number
+          basic?: number
+          earned_gross?: number
+          employee_id: string
+          gross?: number
+          hra?: number
+          id?: string
+          lwp_days?: number
+          net_pay?: number
+          paid_days?: number
+          pf?: number
+          present_days?: number
+          pt?: number
+          run_id: string
+          special?: number
+          team_id: string
+          worked_hours?: number
+        }
+        Update: {
+          absent_days?: number
+          basic?: number
+          earned_gross?: number
+          employee_id?: string
+          gross?: number
+          hra?: number
+          id?: string
+          lwp_days?: number
+          net_pay?: number
+          paid_days?: number
+          pf?: number
+          present_days?: number
+          pt?: number
+          run_id?: string
+          special?: number
+          team_id?: string
+          worked_hours?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_payslips_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_payslips_run_fk"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_payroll_runs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_payslips_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_probation: {
+        Row: {
+          employee_id: string
+          months: number
+          remark: string
+          start_date: string | null
+          status: string
+          team_id: string
+        }
+        Insert: {
+          employee_id: string
+          months?: number
+          remark?: string
+          start_date?: string | null
+          status?: string
+          team_id: string
+        }
+        Update: {
+          employee_id?: string
+          months?: number
+          remark?: string
+          start_date?: string | null
+          status?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_probation_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_probation_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_referral_wallet: {
+        Row: {
+          amount: number
+          created_at: string
+          description: string
+          id: string
+          kind: string
+          reference: string
+          referral_id: string | null
+          team_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          description?: string
+          id?: string
+          kind: string
+          reference?: string
+          referral_id?: string | null
+          team_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          description?: string
+          id?: string
+          kind?: string
+          reference?: string
+          referral_id?: string | null
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_referral_wallet_referral_fk"
+            columns: ["referral_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_referrals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_referral_wallet_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_referral_withdrawals: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          processed_on: string | null
+          remarks: string
+          requested_by: string
+          status: string
+          team_id: string
+          utr: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          processed_on?: string | null
+          remarks?: string
+          requested_by?: string
+          status?: string
+          team_id: string
+          utr?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          processed_on?: string | null
+          remarks?: string
+          requested_by?: string
+          status?: string
+          team_id?: string
+          utr?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_referral_withdrawals_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_referrals: {
+        Row: {
+          business_name: string
+          cashback: number
+          created_at: string
+          email: string
+          id: string
+          mobile: string
+          note: string
+          owner_name: string
+          referred_by: string
+          referred_on: string
+          status: string
+          team_id: string
+        }
+        Insert: {
+          business_name: string
+          cashback?: number
+          created_at?: string
+          email?: string
+          id?: string
+          mobile?: string
+          note?: string
+          owner_name?: string
+          referred_by?: string
+          referred_on?: string
+          status?: string
+          team_id: string
+        }
+        Update: {
+          business_name?: string
+          cashback?: number
+          created_at?: string
+          email?: string
+          id?: string
+          mobile?: string
+          note?: string
+          owner_name?: string
+          referred_by?: string
+          referred_on?: string
+          status?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_referrals_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_roster: {
+        Row: {
+          employee_id: string
+          note: string
+          on_date: string
+          shift_id: string | null
+          team_id: string
+          updated_at: string
+          week_off: boolean
+        }
+        Insert: {
+          employee_id: string
+          note?: string
+          on_date: string
+          shift_id?: string | null
+          team_id: string
+          updated_at?: string
+          week_off?: boolean
+        }
+        Update: {
+          employee_id?: string
+          note?: string
+          on_date?: string
+          shift_id?: string | null
+          team_id?: string
+          updated_at?: string
+          week_off?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_roster_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_roster_shift_fk"
+            columns: ["shift_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_shifts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_roster_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_punches: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          device_id: string | null
+          direction: string
+          employee_id: string
+          id: string
+          is_demo: boolean
+          method: string
+          punched_at: string
+          source: string
+          team_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          device_id?: string | null
+          direction?: string
+          employee_id: string
+          id?: string
+          is_demo?: boolean
+          method?: string
+          punched_at: string
+          source?: string
+          team_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          device_id?: string | null
+          direction?: string
+          employee_id?: string
+          id?: string
+          is_demo?: boolean
+          method?: string
+          punched_at?: string
+          source?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_punches_created_by_fk"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_punches_device_fk"
+            columns: ["device_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_devices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_punches_employee_fk"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "app_management_employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_management_punches_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_settings: {
+        Row: {
+          allowed_methods: string[]
+          auto_checkout_hours: number
+          auto_sync: boolean
+          basic_pct: number
+          direction_mode: string
+          duplicate_window_secs: number
+          full_day_mins: number
+          half_day_after_mins: number
+          hra_pct: number
+          late_grace_mins: number
+          mark_late: boolean
+          mobile_attempt_limit: number
+          offline_buffer: boolean
+          org_code: string
+          org_name: string
+          pf_pct: number
+          pf_wage_ceiling: number
+          pt_amount: number
+          pt_exempt_below: number
+          push_url: string
+          seed_demo_punches: boolean
+          standard_shift_hours: number
+          support_phone: string
+          sync_interval_mins: number
+          team_id: string
+          updated_at: string
+          week_off_day: number
+        }
+        Insert: {
+          allowed_methods?: string[]
+          auto_checkout_hours?: number
+          auto_sync?: boolean
+          basic_pct?: number
+          direction_mode?: string
+          duplicate_window_secs?: number
+          full_day_mins?: number
+          half_day_after_mins?: number
+          hra_pct?: number
+          late_grace_mins?: number
+          mark_late?: boolean
+          mobile_attempt_limit?: number
+          offline_buffer?: boolean
+          org_code?: string
+          org_name?: string
+          pf_pct?: number
+          pf_wage_ceiling?: number
+          pt_amount?: number
+          pt_exempt_below?: number
+          push_url?: string
+          seed_demo_punches?: boolean
+          standard_shift_hours?: number
+          support_phone?: string
+          sync_interval_mins?: number
+          team_id: string
+          updated_at?: string
+          week_off_day?: number
+        }
+        Update: {
+          allowed_methods?: string[]
+          auto_checkout_hours?: number
+          auto_sync?: boolean
+          basic_pct?: number
+          direction_mode?: string
+          duplicate_window_secs?: number
+          full_day_mins?: number
+          half_day_after_mins?: number
+          hra_pct?: number
+          late_grace_mins?: number
+          mark_late?: boolean
+          mobile_attempt_limit?: number
+          offline_buffer?: boolean
+          org_code?: string
+          org_name?: string
+          pf_pct?: number
+          pf_wage_ceiling?: number
+          pt_amount?: number
+          pt_exempt_below?: number
+          push_url?: string
+          seed_demo_punches?: boolean
+          standard_shift_hours?: number
+          support_phone?: string
+          sync_interval_mins?: number
+          team_id?: string
+          updated_at?: string
+          week_off_day?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_settings_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_management_shifts: {
+        Row: {
+          break_end: string | null
+          break_minutes: number
+          break_start: string | null
+          color: string
+          created_at: string
+          end_time: string | null
+          grace_mins: number
+          half_day_after_mins: number
+          id: string
+          is_default: boolean
+          is_system: boolean
+          name: string
+          start_time: string | null
+          team_id: string
+          updated_at: string
+        }
+        Insert: {
+          break_end?: string | null
+          break_minutes?: number
+          break_start?: string | null
+          color?: string
+          created_at?: string
+          end_time?: string | null
+          grace_mins?: number
+          half_day_after_mins?: number
+          id?: string
+          is_default?: boolean
+          is_system?: boolean
+          name: string
+          start_time?: string | null
+          team_id: string
+          updated_at?: string
+        }
+        Update: {
+          break_end?: string | null
+          break_minutes?: number
+          break_start?: string | null
+          color?: string
+          created_at?: string
+          end_time?: string | null
+          grace_mins?: number
+          half_day_after_mins?: number
+          id?: string
+          is_default?: boolean
+          is_system?: boolean
+          name?: string
+          start_time?: string | null
+          team_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_management_shifts_team_fk"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       agents: {
         Row: {
           created_at: string

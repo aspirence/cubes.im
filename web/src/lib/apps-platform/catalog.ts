@@ -143,6 +143,19 @@ export const APP_CATALOG: AppDescriptor[] = [
     featured: true,
   },
   {
+    key: "management",
+    name: "Management",
+    tagline: "Biometric attendance, shifts, leave and payroll in one place",
+    description:
+      "Run the workforce off the punch log: fingerprint machines and enrolment, a live attendance board, shifts and roster, leave and holidays, approvals, payroll with settlements, and the muster and day-wise reports that come out of them. Keeps its own employee register, so it runs alongside the HR module without touching it.",
+    icon: "fingerprint",
+    color: "#040b9c",
+    category: "Operations",
+    coreAccess: ["members"],
+    route: "/apps/management",
+    status: "available",
+  },
+  {
     key: "client",
     name: "Client",
     tagline: "Give the client a way in — numbers, approvals and requests",
