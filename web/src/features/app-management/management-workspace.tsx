@@ -611,13 +611,14 @@ function ManagementWorkspaceInner() {
           flexWrap: "wrap",
         }}
       >
+        {/*
+          No tooltip on a phone: a tap counts as a hover there, so the bubble
+          opened with the drawer and then sat over the menu it was describing.
+          The aria-label still names the button for a screen reader.
+        */}
         <Tooltip
           title={
-            narrow
-              ? "Open the menu"
-              : collapsed
-                ? "Expand the menu"
-                : "Collapse the menu"
+            narrow ? "" : collapsed ? "Expand the menu" : "Collapse the menu"
           }
           placement="bottomLeft"
         >
@@ -709,9 +710,58 @@ function ManagementWorkspaceInner() {
           onClose={() => setNavOpen(false)}
           closable={false}
           destroyOnHidden
-          styles={{ body: { padding: "18px 10px 28px", background: c.panel } }}
+          styles={{ body: { padding: 0, background: c.panel } }}
         >
-          {navBody}
+          {/*
+            A phone has no Escape key, and the scrim to the right of a 272px
+            drawer is a thin strip to aim at, so the drawer carries its own
+            way out. It stays pinned while the list below scrolls.
+          */}
+          <div
+            style={{
+              position: "sticky",
+              top: 0,
+              zIndex: 1,
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              padding: "12px 10px 10px 14px",
+              background: c.panel,
+              borderBottom: `1px solid ${c.hair}`,
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={
+                dark
+                  ? "/brand/aspirence-logo-dark.png"
+                  : "/brand/aspirence-logo.png"
+              }
+              alt="Aspirence"
+              style={{ height: 22, width: "auto", display: "block" }}
+            />
+            <span style={{ flex: 1 }} />
+            <button
+              type="button"
+              aria-label="Close the Management menu"
+              onClick={() => setNavOpen(false)}
+              style={{
+                all: "unset",
+                boxSizing: "border-box",
+                cursor: "pointer",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: 38,
+                height: 38,
+                borderRadius: 8,
+                color: c.textSecondary,
+              }}
+            >
+              <MIcon name="close" size={22} />
+            </button>
+          </div>
+          <div style={{ padding: "14px 10px 28px" }}>{navBody}</div>
         </Drawer>
       ) : (
         <nav
