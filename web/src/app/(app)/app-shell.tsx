@@ -1142,7 +1142,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             borderBottom: `1px solid ${hair}`,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              minWidth: 0,
+              flex: "1 1 auto",
+            }}
+          >
             {isMobile ? (
               <button
                 onClick={() => setDrawerOpen((v) => !v)}
@@ -1169,8 +1177,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             ) : null}
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 8, flex: "none" }}>
-            <GlobalSearch />
+          {/* Was flex:"none", which on a phone kept this row at full
+              width: it rode over the hamburger on its left and ran off
+              the right edge at 320px. It shrinks now, and the search
+              collapses to its icon, so everything stays tappable. */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: isMobile ? 6 : 8,
+              minWidth: 0,
+              flex: "0 1 auto",
+            }}
+          >
+            <GlobalSearch compact={isMobile} />
             {canAuthor ? (
               <Tooltip title="Create task">
                 <button

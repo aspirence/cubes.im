@@ -65,7 +65,13 @@ function hitUrl(hit: SearchHit): string {
  * command-palette modal searching the whole workspace in one RPC — projects,
  * tasks (name + description), task comments, and doc titles.
  */
-export function GlobalSearch() {
+/**
+ * `compact` drops the "Ctrl K" hint and tightens the padding, leaving an
+ * icon-only button. The top bar needs that under ~390px: at full width the
+ * row of actions cannot fit, and since it never shrank it used to ride over
+ * the hamburger to its left (and off the right edge at 320px).
+ */
+export function GlobalSearch({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
   const { token } = theme.useToken();
   const dark = useUIStore((s) => s.themeMode === "dark");
@@ -163,7 +169,7 @@ export function GlobalSearch() {
           alignItems: "center",
           gap: 6,
           height: 34,
-          padding: "0 10px",
+          padding: compact ? "0 7px" : "0 10px",
           border: `1px solid ${dark ? "#262b37" : "#e6e7ec"}`,
           background: dark ? "#14171f" : "#fff",
           borderRadius: 8,
@@ -173,7 +179,8 @@ export function GlobalSearch() {
         }}
       >
         <MIcon name="search" size={18} />
-        <span
+        {!compact ? (
+          <span
           style={{
             fontSize: 11,
             color: muted,
@@ -185,6 +192,7 @@ export function GlobalSearch() {
         >
           {isMac ? "⌘K" : "Ctrl K"}
         </span>
+        ) : null}
       </button>
 
       {/* globals.css centers every modal (flex + margin:auto); a command
