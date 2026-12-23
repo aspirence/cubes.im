@@ -614,10 +614,10 @@ function ManagementWorkspaceInner() {
         <Tooltip
           title={
             narrow
-              ? "Menu kholein"
+              ? "Open the menu"
               : collapsed
-                ? "Menu kholein"
-                : "Menu sikodein"
+                ? "Expand the menu"
+                : "Collapse the menu"
           }
           placement="bottomLeft"
         >

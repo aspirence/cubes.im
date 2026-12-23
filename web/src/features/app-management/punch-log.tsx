@@ -109,7 +109,7 @@ export function PunchModal({
     <Modal
       open
       title="Add punch"
-      okText="Punch darj karein"
+      okText="Record punch"
       confirmLoading={addPunch.isPending}
       onCancel={onClose}
       onOk={() => form.submit()}
@@ -136,7 +136,7 @@ export function PunchModal({
             .second(0)
             .millisecond(0);
           if (at.valueOf() > Date.now() + 60000) {
-            message.error("Aane wale time ka punch darj nahi kar sakte.");
+            message.error("A punch cannot be recorded for a time in the future.");
             return;
           }
           try {
@@ -158,12 +158,12 @@ export function PunchModal({
         <Form.Item
           name="employee_id"
           label="Employee"
-          rules={[{ required: true, message: "Employee chunein." }]}
+          rules={[{ required: true, message: "Pick an employee." }]}
         >
           <Select
             showSearch
             optionFilterProp="label"
-            placeholder="Naam ya code se dhoondhein"
+            placeholder="Search by name or code"
             options={(employees ?? [])
               .filter((e) => e.active && !e.is_placeholder)
               .map((e) => ({
@@ -175,7 +175,7 @@ export function PunchModal({
         <Form.Item name="device_id" label="Device">
           <Select
             allowClear
-            placeholder="Koi device nahi (manual)"
+            placeholder="No device (manual)"
             options={(devices ?? []).map((d) => ({
               value: d.id,
               label: d.name,
@@ -188,14 +188,14 @@ export function PunchModal({
         <Form.Item
           name="date"
           label="Date"
-          rules={[{ required: true, message: "Date chunein." }]}
+          rules={[{ required: true, message: "Pick a date." }]}
         >
           <DatePicker style={{ width: "100%" }} format="DD MMM YYYY" />
         </Form.Item>
         <Form.Item
           name="time"
           label="Time"
-          rules={[{ required: true, message: "Time chunein." }]}
+          rules={[{ required: true, message: "Pick a time." }]}
         >
           <TimePicker style={{ width: "100%" }} format="hh:mm A" use12Hours />
         </Form.Item>
@@ -206,7 +206,7 @@ export function PunchModal({
         >
           <Select
             options={[
-              { value: "auto", label: "Auto — pichhle punch ke hisaab se" },
+              { value: "auto", label: "Auto — from the punch before it" },
               { value: "in", label: "IN (check-in)" },
               { value: "out", label: "OUT (check-out)" },
             ]}
@@ -274,7 +274,7 @@ export function ManagementPunchLogScreen() {
   const onSimulate = async () => {
     const enrolled = (enrollments ?? []).filter((e) => e.enrolled && e.employee);
     if (!enrolled.length) {
-      message.info("Pehle kisi employee ka fingerprint enroll karein.");
+      message.info("Enroll an employee's fingerprint first.");
       return;
     }
     const pick = enrolled[Math.floor(Math.random() * enrolled.length)];
@@ -301,14 +301,14 @@ export function ManagementPunchLogScreen() {
 
   const onDelete = (p: ManagementPunchWithRefs) => {
     modal.confirm({
-      title: "Punch hatayein?",
+      title: "Delete this punch?",
       content: `${p.employee?.name ?? "Is employee"} ka ${dayjs(p.punched_at).format("hh:mm A")} wala punch hat jayega, aur us din ke working hours dobara banenge.`,
-      okText: "Hata do",
+      okText: "Delete",
       okButtonProps: { danger: true },
       onOk: async () => {
         try {
           await deletePunch.mutateAsync(p.id);
-          message.success("Punch hata diya.");
+          message.success("Punch deleted.");
         } catch (err) {
           message.error(errorText(err));
         }
@@ -384,7 +384,7 @@ export function ManagementPunchLogScreen() {
       key: "action",
       width: 80,
       render: (_v, p) => (
-        <Tooltip title="Punch hatayein">
+        <Tooltip title="Delete punch">
           <Button
             type="text"
             danger
@@ -447,7 +447,7 @@ export function ManagementPunchLogScreen() {
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Employee naam ya ID"
+              placeholder="Employee name or ID"
               prefix={<MIcon name="search" size={16} color={c.textTertiary} />}
               style={{ width: 200 }}
               allowClear
@@ -463,7 +463,7 @@ export function ManagementPunchLogScreen() {
               onChange={setDeviceId}
               style={{ width: 170 }}
               options={[
-                { value: "all", label: "Saare devices" },
+                { value: "all", label: "All devices" },
                 ...(devices ?? []).map((d) => ({ value: d.id, label: d.name })),
               ]}
             />
@@ -482,7 +482,7 @@ export function ManagementPunchLogScreen() {
               onChange={setMethod}
               style={{ width: 160 }}
               options={[
-                { value: "all", label: "Saare methods" },
+                { value: "all", label: "All methods" },
                 ...PUNCH_METHODS,
               ]}
             />
@@ -539,7 +539,7 @@ export function ManagementPunchLogScreen() {
           pagination={MANAGEMENT_PAGINATION}
           locale={{
             emptyText: (
-              <NoDataFound label="Is din koi punch nahi — doosri date chunein, ya Simulate punch dabayein" />
+              <NoDataFound label="No punches on this day — pick another date, or press Simulate punch" />
             ),
           }}
         />
@@ -713,12 +713,12 @@ export function ManagementDeviceSettingsScreen() {
 
   const onSave = async (v: DeviceSettingsForm) => {
     if (Number(v.half_day_after_mins) >= Number(v.full_day_mins)) {
-      message.error("Half day, full day se kam hona chahiye.");
+      message.error("Half day must be less than full day.");
       return;
     }
     const url = (v.push_url ?? "").trim();
     if (url && !/^https?:\/\//i.test(url)) {
-      message.error("Push URL http:// ya https:// se shuru hona chahiye.");
+      message.error("The push URL must start with http:// or https://.");
       return;
     }
     try {
@@ -748,7 +748,7 @@ export function ManagementDeviceSettingsScreen() {
     modal.confirm({
       title: "Default par wapas?",
       content:
-        "Saari device settings factory default par chali jayengi. Devices aur punch records nahi hatenge.",
+        "Every device setting goes back to its factory default. Devices and punch records are not removed.",
       okText: "Default lagao",
       onOk: () => {
         form.setFieldsValue(SETTING_FALLBACK);
@@ -759,7 +759,7 @@ export function ManagementDeviceSettingsScreen() {
 
   const onClearPunches = () => {
     modal.confirm({
-      title: "Saare punch mitayein?",
+      title: "Clear every punch?",
       content: `Aaj ke ${todayPunches?.length ?? 0} samet is team ke saare punch records hat jayenge. Dashboard ka check-in / check-out khali ho jayega aur attendance dobara banegi.`,
       okText: "Mita do",
       okButtonProps: { danger: true },
@@ -792,8 +792,8 @@ export function ManagementDeviceSettingsScreen() {
   return (
     <ManagementCard
       title="Device Settings"
-      subtitle="Punch rules, sync aur integration — saare devices par lagu"
-      note="Kisi ek device ka alag behaviour chahiye to Biometric Devices page par us device ko edit karein."
+      subtitle="Punch rules, sync and integration — applied to every device"
+      note="If one device needs to behave differently, edit it on the Biometric Devices page."
       actions={
         <div style={{ display: "flex", gap: 10 }}>
           <Button icon={<MIcon name="restart_alt" size={16} />} onClick={onReset}>
@@ -840,7 +840,7 @@ export function ManagementDeviceSettingsScreen() {
                   name="sync_interval_mins"
                   label="Sync interval (minute)"
                   style={{ flex: 1 }}
-                  rules={[{ required: true, message: "Value chahiye." }]}
+                  rules={[{ required: true, message: "A value is needed." }]}
                 >
                   <InputNumber min={1} max={1440} style={{ width: "100%" }} />
                 </Form.Item>
@@ -848,7 +848,7 @@ export function ManagementDeviceSettingsScreen() {
                   name="auto_checkout_hours"
                   label="Auto check-out (ghante)"
                   style={{ flex: 1 }}
-                  rules={[{ required: true, message: "Value chahiye." }]}
+                  rules={[{ required: true, message: "A value is needed." }]}
                 >
                   <InputNumber min={1} max={24} style={{ width: "100%" }} />
                 </Form.Item>
@@ -856,7 +856,7 @@ export function ManagementDeviceSettingsScreen() {
               <Form.Item name="offline_buffer" valuePropName="checked" noStyle>
                 <SwitchField
                   label="Offline buffer"
-                  hint="Net jaane par device punch jama rakhe, baad me bheje"
+                  hint="When the network drops, the device holds punches and sends them later"
                 />
               </Form.Item>
             </div>
@@ -871,13 +871,13 @@ export function ManagementDeviceSettingsScreen() {
                   name="duplicate_window_secs"
                   label="Duplicate window (second)"
                   style={{ flex: 1 }}
-                  rules={[{ required: true, message: "Value chahiye." }]}
+                  rules={[{ required: true, message: "A value is needed." }]}
                 >
                   <InputNumber min={0} max={3600} style={{ width: "100%" }} />
                 </Form.Item>
                 <Form.Item
                   name="direction_mode"
-                  label="IN / OUT kaise tay ho"
+                  label="How IN / OUT is decided"
                   style={{ flex: 1 }}
                 >
                   <Select
@@ -893,7 +893,7 @@ export function ManagementDeviceSettingsScreen() {
                   name="late_grace_mins"
                   label="Late grace (minute)"
                   style={{ flex: 1 }}
-                  rules={[{ required: true, message: "Value chahiye." }]}
+                  rules={[{ required: true, message: "A value is needed." }]}
                 >
                   <InputNumber min={0} max={180} style={{ width: "100%" }} />
                 </Form.Item>
@@ -901,7 +901,7 @@ export function ManagementDeviceSettingsScreen() {
                   name="half_day_after_mins"
                   label="Half day (minute se kam)"
                   style={{ flex: 1 }}
-                  rules={[{ required: true, message: "Value chahiye." }]}
+                  rules={[{ required: true, message: "A value is needed." }]}
                 >
                   <InputNumber min={0} max={1440} style={{ width: "100%" }} />
                 </Form.Item>
@@ -909,15 +909,15 @@ export function ManagementDeviceSettingsScreen() {
                   name="full_day_mins"
                   label="Full day (minute)"
                   style={{ flex: 1 }}
-                  rules={[{ required: true, message: "Value chahiye." }]}
+                  rules={[{ required: true, message: "A value is needed." }]}
                 >
                   <InputNumber min={60} max={1440} style={{ width: "100%" }} />
                 </Form.Item>
               </div>
               <Form.Item name="mark_late" valuePropName="checked" noStyle>
                 <SwitchField
-                  label="Late mark karein"
-                  hint="Shift start + grace ke baad aane par Late tag lagega"
+                  label="Mark late"
+                  hint="Arriving after shift start + grace gets a Late tag"
                 />
               </Form.Item>
             </div>
@@ -929,7 +929,7 @@ export function ManagementDeviceSettingsScreen() {
               </div>
               <Form.Item
                 name="allowed_methods"
-                extra="Jo yahan nahi hai, us tarike se aaya punch mana kar diya jayega."
+                extra="A punch arriving by a method not listed here is refused."
                 rules={[
                   {
                     validator: (_r, v: string[] | undefined) =>
@@ -937,7 +937,7 @@ export function ManagementDeviceSettingsScreen() {
                         ? Promise.resolve()
                         : Promise.reject(
                             new Error(
-                              "Kam se kam ek method rakhein, warna koi punch hi nahi kar payega.",
+                              "Keep at least one method, or nobody will be able to punch at all.",
                             ),
                           ),
                   },
@@ -1008,7 +1008,7 @@ x-device-token: <device ka push token>
             <Form.Item name="seed_demo_punches" valuePropName="checked" noStyle>
               <SwitchField
                 label="Demo punches banayein"
-                hint="Seed data se aaj ke punch bana deta hai, taaki dashboard khali na dikhe"
+                hint="Makes today's punches from seed data, so the dashboard is not empty"
               />
             </Form.Item>
             <div

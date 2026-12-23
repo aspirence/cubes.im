@@ -255,7 +255,7 @@ export function ManagementOrgChartScreen({
       }
     >
       {isLoading ? null : people.length === 0 ? (
-        <NoDataFound label="Abhi koi active employee nahi" />
+        <NoDataFound label="No active employees yet" />
       ) : view === "Reporting lines" ? (
         <div style={{ padding: 18 }}>
           {tree.matched === 0 ? (
@@ -329,7 +329,7 @@ export function ManagementOrgChartScreen({
                 }}
               >
                 <MIcon name="apartment" size={17} color={c.indigo} />
-                <Tooltip title="Is department ke log register me kholein">
+                <Tooltip title="Open this department's people in the register">
                   <Button
                     type="text"
                     style={{ padding: 0, fontWeight: 600, color: c.text }}

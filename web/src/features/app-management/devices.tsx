@@ -73,8 +73,8 @@ export const DEVICE_TYPES = [
 ];
 
 export const DEVICE_MODES = [
-  { value: "push", label: "Push — device khud punch bhejta hai" },
-  { value: "pull", label: "Pull — hum device se kheenchte hain" },
+  { value: "push", label: "Push — the device sends punches itself" },
+  { value: "pull", label: "Pull — we fetch from the device" },
 ];
 
 const DEVICE_STATUS: Record<string, { label: string; tone: Tone }> = {
@@ -85,7 +85,7 @@ const DEVICE_STATUS: Record<string, { label: string; tone: Tone }> = {
 
 /** `2 ghante pehle` — last sync kitna purana hai. */
 function sinceText(iso: string | null | undefined): string {
-  if (!iso) return "kabhi nahi";
+  if (!iso) return "never";
   const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
   if (mins < 1) return "abhi";
   if (mins < 60) return `${mins} minute pehle`;
@@ -215,7 +215,7 @@ export function ManagementDevicesScreen({
   const onSyncAll = async () => {
     const all = devices ?? [];
     if (!all.length) {
-      message.info("Pehle ek device add karein.");
+      message.info("Add a device first.");
       return;
     }
     try {
@@ -229,7 +229,7 @@ export function ManagementDevicesScreen({
   const onTest = (d: ManagementDevice) => {
     const ok = d.status === "online";
     modal.info({
-      title: ok ? "Connection theek hai" : "Device tak nahi pahuncha",
+      title: ok ? "Connection theek hai" : "Could not reach the device",
       content: ok ? (
         <>
           <p>
@@ -239,7 +239,7 @@ export function ManagementDevicesScreen({
           <p style={{ color: c.textTertiary }}>
             Dhyan rahe: yeh app ke andar ka status hai. Asli machine tabhi ping
             hogi jab wo is app ke punch URL par post karegi — wo URL neeche
-            &quot;Device kaise jodein&quot; me hai.
+            &quot;How to connect a device&quot; me hai.
           </p>
         </>
       ) : (
@@ -259,14 +259,14 @@ export function ManagementDevicesScreen({
 
   const onDelete = (d: ManagementDevice) => {
     modal.confirm({
-      title: "Device hata dein?",
+      title: "Delete this device?",
       content: `${d.name} ke saath iske enrollments bhi hat jayenge. Is device se aaye purane punch rahenge, par unka device khali ho jayega.`,
-      okText: "Hata do",
+      okText: "Delete",
       okButtonProps: { danger: true },
       onOk: async () => {
         try {
           await deleteDevice.mutateAsync(d.id);
-          message.success("Device hata diya.");
+          message.success("Device deleted.");
           setEditing(null);
         } catch (err) {
           message.error(errorText(err));
@@ -295,7 +295,7 @@ export function ManagementDevicesScreen({
           tint={online ? c.green : c.red}
           tintSoft={online ? c.greenSoft : c.redSoft}
           value={online}
-          label="Online Abhi"
+          label="Online Now"
         />
         <DeviceTile
           icon="fingerprint"
@@ -351,8 +351,8 @@ export function ManagementDevicesScreen({
           <NoDataFound
             label={
               (devices ?? []).length
-                ? "Is search par koi device nahi"
-                : "Abhi koi device register nahi hai"
+                ? "No devices match this search"
+                : "No devices registered yet"
             }
           />
         ) : (
@@ -469,7 +469,7 @@ export function ManagementDevicesScreen({
                       title={
                         d.push_token_set_at
                           ? `Token bana hua hai — ${stamp(d.push_token_set_at)}`
-                          : "Is device ka token abhi bana hi nahi, yani yeh punch post nahi kar sakta."
+                          : "This device has no token yet, so it cannot post punches."
                       }
                     >
                       <Button
@@ -496,7 +496,7 @@ export function ManagementDevicesScreen({
       <div style={{ height: 16 }} />
 
       <ManagementCard
-        title="Device kaise jodein"
+        title="How to connect a device"
         subtitle="Char step — ek baar ka kaam"
       >
         <div style={{ padding: "4px 18px 18px" }}>
@@ -724,7 +724,7 @@ function DeviceModal({
         <Form.Item
           name="name"
           label="Device name"
-          rules={[{ required: true, message: "Naam zaroori hai." }]}
+          rules={[{ required: true, message: "A device needs a name." }]}
         >
           <Input placeholder="Head Office — Main Gate" />
         </Form.Item>
@@ -733,7 +733,7 @@ function DeviceModal({
           label="Serial number"
           extra="Device ke menu me: Info → Device Info"
           rules={[
-            { required: true, message: "Serial zaroori hai." },
+            { required: true, message: "A device needs a serial." },
             {
               validator: (_r, v: string) => {
                 const dup = devices.find(
@@ -759,26 +759,26 @@ function DeviceModal({
           <Select options={DEVICE_TYPES} />
         </Form.Item>
         <Form.Item name="branch_id" label="Branch">
-          <Select allowClear placeholder="Kis branch me lagi hai" options={branches} />
+          <Select allowClear placeholder="Which branch it is installed at" options={branches} />
         </Form.Item>
         <Form.Item
           name="mode"
           label="Connection mode"
-          extra="Push me device khud punch bhejta hai — yahi sabse reliable hai."
+          extra="In Push the device sends punches itself — this is the most reliable."
         >
           <Select options={DEVICE_MODES} />
         </Form.Item>
         <Form.Item
           name="ip"
           label="IP address"
-          extra="Sirf Pull mode ke liye zaroori."
+          extra="Only needed for Pull mode."
           rules={[
             {
               validator: (_r, v: string) => {
                 const val = String(v ?? "").trim();
                 if (mode === "pull" && !val) {
                   return Promise.reject(
-                    new Error("Pull mode me IP zaroori hai."),
+                    new Error("Pull mode needs an IP address."),
                   );
                 }
                 if (val && !/^\d{1,3}(\.\d{1,3}){3}$/.test(val)) {
@@ -829,7 +829,7 @@ function DeviceModal({
           <Input.TextArea
             rows={2}
             maxLength={300}
-            placeholder="Kahan lagi hai, chaabi kiske paas hai"
+            placeholder="Where it is installed, who holds the key"
           />
         </Form.Item>
       </Form>
@@ -865,10 +865,10 @@ function DeviceTokenModal({
       });
       const body = (await res.json()) as { token?: string; error?: string };
       if (!res.ok || !body.token) {
-        throw new Error(body.error ?? "Token nahi ban paya.");
+        throw new Error(body.error ?? "Could not make a token.");
       }
       setToken(body.token);
-      message.success("Naya token ban gaya — abhi copy kar lein.");
+      message.success("New token made — copy it now.");
     } catch (err) {
       message.error(errorText(err));
     } finally {
@@ -894,7 +894,7 @@ function DeviceTokenModal({
       <p style={{ color: c.textTertiary, fontSize: 12.5 }}>
         {device.push_token_set_at
           ? `Abhi ka token ${stamp(device.push_token_set_at)} ko bana tha.`
-          : "Is device ka token abhi tak nahi bana."}
+          : "This device has no token yet."}
       </p>
 
       {token ? (
@@ -1086,9 +1086,9 @@ export function ManagementEnrollmentScreen({
   const onClear = (row: EnrollRow) => {
     if (!row.record) return;
     modal.confirm({
-      title: "Enrollment hata dein?",
+      title: "Delete this enrollment?",
       content: `${row.employee.name} ka enroll id ${row.record.enroll_id} is device se hat jayega. Is id se aane wale naye punch kisi ke naam nahi chadhenge.`,
-      okText: "Hata do",
+      okText: "Delete",
       okButtonProps: { danger: true },
       onOk: async () => {
         try {
@@ -1099,7 +1099,7 @@ export function ManagementEnrollmentScreen({
               patch: { fingerprint: false },
             });
           }
-          message.success("Enrollment hata diya.");
+          message.success("Enrollment deleted.");
         } catch (err) {
           message.error(errorText(err));
         }
@@ -1264,7 +1264,7 @@ export function ManagementEnrollmentScreen({
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Naam, ID, enroll ID"
+              placeholder="Name, ID, enroll ID"
               prefix={<MIcon name="search" size={16} color={c.textTertiary} />}
               style={{ width: 210 }}
               allowClear
@@ -1274,7 +1274,7 @@ export function ManagementEnrollmentScreen({
               onChange={setDevice}
               style={{ width: 180 }}
               options={[
-                { value: "all", label: "Saare devices" },
+                { value: "all", label: "All devices" },
                 ...(devices ?? []).map((d) => ({ value: d.id, label: d.name })),
               ]}
             />
@@ -1283,7 +1283,7 @@ export function ManagementEnrollmentScreen({
               onChange={setStatus}
               style={{ width: 160 }}
               options={[
-                { value: "all", label: "Saare status" },
+                { value: "all", label: "All statuses" },
                 { value: "done", label: "Enrolled" },
                 { value: "pending", label: "Pending" },
               ]}
@@ -1321,7 +1321,7 @@ export function ManagementEnrollmentScreen({
               Export
             </Button>
             <Tooltip
-              title={noDevices ? "Pehle ek device add karein." : undefined}
+              title={noDevices ? "Add a device first." : undefined}
             >
               <Button
                 type="primary"
@@ -1359,7 +1359,7 @@ export function ManagementEnrollmentScreen({
           scroll={{ x: 1290 }}
           pagination={MANAGEMENT_PAGINATION}
           locale={{
-            emptyText: <NoDataFound label="Is filter par koi record nahi" />,
+            emptyText: <NoDataFound label="No records match this filter" />,
           }}
         />
       </ManagementCard>
@@ -1388,7 +1388,7 @@ export function ManagementEnrollmentScreen({
               message.success(
                 n
                   ? `${n} employee ko enroll id mil gaya. Finger device par alag se lena hoga.`
-                  : "Sabke paas is device par id pehle se hai.",
+                  : "Everyone already has an id on this device.",
               );
               setBulking(false);
             } catch (err) {
@@ -1464,7 +1464,7 @@ function EnrollModal({
         <Form.Item
           name="device_id"
           label="Device"
-          rules={[{ required: true, message: "Device chunein." }]}
+          rules={[{ required: true, message: "Pick a device." }]}
         >
           <Select
             options={devices.map((d) => ({
@@ -1476,27 +1476,27 @@ function EnrollModal({
         <Form.Item
           name="enroll_id"
           label="Enroll ID (device ka user id)"
-          extra="Device ke andar jo number hai, bilkul wahi — zero sameth."
-          rules={[{ required: true, message: "Enroll id zaroori hai." }]}
+          extra="Exactly the number inside the device — leading zeros included."
+          rules={[{ required: true, message: "An enroll id is needed." }]}
         >
           <Input placeholder="101" />
         </Form.Item>
         <Form.Item
           name="enrolled"
           label="Enrolled hai?"
-          extra="Haan tabhi karein jab device par sach me finger le liya ho."
+          extra="Only say yes once the finger has actually been taken on the device."
         >
           <Select
             options={[
               { value: true, label: "Haan, device par ho gaya" },
-              { value: false, label: "Nahi, abhi baaki hai" },
+              { value: false, label: "No, still pending" },
             ]}
           />
         </Form.Item>
         <Form.Item
           name="fingers"
           label="Kitne fingers"
-          extra="Aam taur par 2 — ek haath ka ek."
+          extra="Usually 2 — one from each hand."
         >
           <InputNumber min={0} max={10} style={{ width: "100%" }} />
         </Form.Item>
@@ -1565,7 +1565,7 @@ function BulkEnrollModal({
         <Form.Item
           name="device_id"
           label="Device"
-          rules={[{ required: true, message: "Device chunein." }]}
+          rules={[{ required: true, message: "Pick a device." }]}
         >
           <Select
             options={devices.map((d) => ({ value: d.id, label: d.name }))}

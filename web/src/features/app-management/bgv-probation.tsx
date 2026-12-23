@@ -154,7 +154,7 @@ function Toolbar({
       <Input
         value={query}
         onChange={(e) => onQuery(e.target.value)}
-        placeholder="Naam ya ID"
+        placeholder="Name or ID"
         prefix={<MIcon name="search" size={16} color={c.textTertiary} />}
         style={{ width: 230 }}
         allowClear
@@ -299,14 +299,14 @@ export function ManagementBgvScreen() {
 
   const onClear = (row: BgvRow) => {
     modal.confirm({
-      title: "BGV record hata dein?",
+      title: "Delete this BGV record?",
       content: `${row.employee.name} ki line rahegi, par status wapas Not Started ho jayega.`,
-      okText: "Hata do",
+      okText: "Delete",
       okButtonProps: { danger: true },
       onOk: async () => {
         try {
           await clearBgv.mutateAsync(row.employee.id);
-          message.success("Record hata diya.");
+          message.success("Record deleted.");
         } catch (err) {
           message.error(errorText(err));
         }
@@ -368,11 +368,11 @@ export function ManagementBgvScreen() {
           trigger={["click"]}
           menu={{
             items: [
-              { key: "edit", label: "Update karo" },
+              { key: "edit", label: "Update" },
               ...(row.record
                 ? [
                     { type: "divider" as const },
-                    { key: "clear", label: "Record hata do", danger: true },
+                    { key: "clear", label: "Delete record", danger: true },
                   ]
                 : []),
             ],
@@ -460,7 +460,7 @@ export function ManagementBgvScreen() {
           scroll={{ x: 1140 }}
           pagination={MANAGEMENT_PAGINATION}
           locale={{
-            emptyText: <NoDataFound label="Is filter par koi employee nahi" />,
+            emptyText: <NoDataFound label="No employees match this filter" />,
           }}
         />
       </ManagementCard>
@@ -556,7 +556,7 @@ function BgvModal({
         <Form.Item
           name="status"
           label="Status"
-          rules={[{ required: true, message: "Status chunna zaroori hai." }]}
+          rules={[{ required: true, message: "Pick a status." }]}
         >
           <Select
             options={Object.entries(BGV_STATUS).map(([value, s]) => ({
@@ -566,7 +566,7 @@ function BgvModal({
           />
         </Form.Item>
         <Form.Item name="agency" label="Verification agency">
-          <Input placeholder="Kis agency se karwaya" />
+          <Input placeholder="Which agency ran it" />
         </Form.Item>
         <Form.Item name="requested_on" label="Requested on">
           <DatePicker style={{ width: "100%" }} format="DD MMM YYYY" />
@@ -578,7 +578,7 @@ function BgvModal({
           <Input.TextArea
             rows={2}
             maxLength={300}
-            placeholder="Kya mila, kya baaki hai"
+            placeholder="What came back, what is still pending"
           />
         </Form.Item>
       </Form>
@@ -706,14 +706,14 @@ export function ManagementProbationScreen() {
 
   const onClear = (row: ProbationRow) => {
     modal.confirm({
-      title: "Probation record hata dein?",
+      title: "Delete this probation record?",
       content: `${row.employee.name} ki line rahegi, par period wapas ${PROBATION_DEFAULT_MONTHS} months aur status Confirmed ho jayega. DOJ employee record me jaisa hai waisa hi rahega.`,
-      okText: "Hata do",
+      okText: "Delete",
       okButtonProps: { danger: true },
       onOk: async () => {
         try {
           await clearProbation.mutateAsync(row.employee.id);
-          message.success("Record hata diya.");
+          message.success("Record deleted.");
         } catch (err) {
           message.error(errorText(err));
         }
@@ -765,8 +765,8 @@ export function ManagementProbationScreen() {
             ) : null}
           </div>
         ) : (
-          <Tooltip title="Is employee ka DOJ khali hai, isliye end date nikal hi nahi sakti.">
-            <span style={{ color: c.textTertiary }}>DOJ chahiye</span>
+          <Tooltip title="This employee has no date of joining, so there is no end date to work out.">
+            <span style={{ color: c.textTertiary }}>Needs a date of joining</span>
           </Tooltip>
         ),
     },
@@ -799,11 +799,11 @@ export function ManagementProbationScreen() {
           trigger={["click"]}
           menu={{
             items: [
-              { key: "edit", label: "Update karo" },
+              { key: "edit", label: "Update" },
               ...(row.record
                 ? [
                     { type: "divider" as const },
-                    { key: "clear", label: "Record hata do", danger: true },
+                    { key: "clear", label: "Delete record", danger: true },
                   ]
                 : []),
             ],
@@ -862,8 +862,8 @@ export function ManagementProbationScreen() {
             Probation ki end date <b>Date of joining + period</b> se nikalti
             hai.{" "}
             {missingDoj > 0
-              ? `${missingDoj} employees ka DOJ khali hai — unka DOJ employee record me daal dein, ya yahin "Update karo" se.`
-              : "Sabhi employees ka DOJ bhara hua hai."}
+              ? `${missingDoj} employees ka DOJ khali hai — unka DOJ employee record me daal dein, ya yahin "Update" se.`
+              : "Every employee has a date of joining."}
           </>
         }
         actions={
@@ -889,7 +889,7 @@ export function ManagementProbationScreen() {
           scroll={{ x: 1130 }}
           pagination={MANAGEMENT_PAGINATION}
           locale={{
-            emptyText: <NoDataFound label="Is filter par koi employee nahi" />,
+            emptyText: <NoDataFound label="No employees match this filter" />,
           }}
         />
       </ManagementCard>
@@ -1002,21 +1002,21 @@ function ProbationModal({
         <Form.Item
           name="start_date"
           label="Start date (DOJ)"
-          extra="Yahan daali hui tareekh employee record ki DOJ bhi bana di jayegi."
+          extra="The date you put here also becomes the date of joining on the employee record."
         >
           <DatePicker style={{ width: "100%" }} format="DD MMM YYYY" />
         </Form.Item>
         <Form.Item
           name="months"
           label="Probation period (months)"
-          rules={[{ required: true, message: "Period likhna zaroori hai." }]}
+          rules={[{ required: true, message: "Give the period." }]}
         >
           <InputNumber min={0} max={60} step={1} style={{ width: "100%" }} />
         </Form.Item>
         <Form.Item
           name="status"
           label="Status"
-          rules={[{ required: true, message: "Status chunna zaroori hai." }]}
+          rules={[{ required: true, message: "Pick a status." }]}
         >
           <Select
             options={Object.entries(PROBATION_STATUS).map(([value, s]) => ({
@@ -1029,7 +1029,7 @@ function ProbationModal({
           <Input.TextArea
             rows={2}
             maxLength={300}
-            placeholder="Extension ki wajah, ya confirm karne ka note"
+            placeholder="Why it was extended, or a note on confirming"
           />
         </Form.Item>
       </Form>
@@ -1046,7 +1046,7 @@ function ProbationModal({
       >
         <span>Is hisaab se probation khatam hogi</span>
         <span style={{ color: c.text }}>
-          {preview.endsOn ? dateText(preview.endsOn) : "DOJ chahiye"}
+          {preview.endsOn ? dateText(preview.endsOn) : "Needs a date of joining"}
         </span>
       </div>
     </Modal>
