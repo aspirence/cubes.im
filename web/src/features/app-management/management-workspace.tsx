@@ -729,7 +729,9 @@ function ManagementWorkspaceInner() {
         </nav>
       )}
 
-      <main
+      {/* App shell ke apne <main> ke andar doosra <main> rakhna invalid hai,
+          aur screen reader ko do "main" landmark sunai dete hain. */}
+      <section
         style={{
           flex: 1,
           minWidth: 0,
@@ -844,7 +846,7 @@ function ManagementWorkspaceInner() {
             description="The database tables and data hooks behind this screen are in place; the screen itself is still being built."
           />
         )}
-      </main>
+      </section>
       </div>
     </div>
   );
