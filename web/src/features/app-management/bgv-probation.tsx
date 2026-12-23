@@ -300,7 +300,7 @@ export function ManagementBgvScreen() {
   const onClear = (row: BgvRow) => {
     modal.confirm({
       title: "Delete this BGV record?",
-      content: `${row.employee.name} ki line rahegi, par status wapas Not Started ho jayega.`,
+      content: `The row for ${row.employee.name} stays, but the status goes back to Not Started.`,
       okText: "Delete",
       okButtonProps: { danger: true },
       onOk: async () => {
@@ -707,7 +707,7 @@ export function ManagementProbationScreen() {
   const onClear = (row: ProbationRow) => {
     modal.confirm({
       title: "Delete this probation record?",
-      content: `${row.employee.name} ki line rahegi, par period wapas ${PROBATION_DEFAULT_MONTHS} months aur status Confirmed ho jayega. DOJ employee record me jaisa hai waisa hi rahega.`,
+      content: `The row for ${row.employee.name} stays, but the period goes back to ${PROBATION_DEFAULT_MONTHS} months and the status to Confirmed. The date of joining on the employee record is left as it is.`,
       okText: "Delete",
       okButtonProps: { danger: true },
       onOk: async () => {
@@ -757,10 +757,10 @@ export function ManagementProbationScreen() {
                 }}
               >
                 {row.daysLeft > 0
-                  ? `${row.daysLeft} din baaki`
+                  ? `${row.daysLeft} days left`
                   : row.daysLeft === 0
-                    ? "Aaj khatam"
-                    : `${Math.abs(row.daysLeft)} din pehle khatam`}
+                    ? "Ends today"
+                    : `Ended ${Math.abs(row.daysLeft)} days ago`}
               </span>
             ) : null}
           </div>
@@ -859,10 +859,9 @@ export function ManagementProbationScreen() {
         count={rows.length}
         note={
           <>
-            Probation ki end date <b>Date of joining + period</b> se nikalti
-            hai.{" "}
+            A probation end date comes from <b>date of joining + period</b>.{" "}
             {missingDoj > 0
-              ? `${missingDoj} employees ka DOJ khali hai — unka DOJ employee record me daal dein, ya yahin "Update" se.`
+              ? `${missingDoj} employees have no date of joining — add it on the employee record, or here with "Update".`
               : "Every employee has a date of joining."}
           </>
         }

@@ -229,19 +229,19 @@ export function ManagementOrgChartScreen({
       subtitle={`${people.length} employees · ${groups.length} departments`}
       note={
         <>
-          Reporting line Employee Details ke <b>Reporting manager</b> field se
-          banti hai, naam se match karke — abhi <b>{tree.matched}</b> logon ka
-          wo field bhara hai. Department wise view designation ke level se
-          banta hai (Head/Director, phir Manager/Lead, phir Senior), isliye wo
-          andaza hai, reporting ka sach nahi.
+          Reporting lines come from the <b>Reporting manager</b> field in
+          Employee Details, matched by name — <b>{tree.matched}</b> people have
+          it filled in so far. The department view is built from designation
+          levels instead (Head/Director, then Manager/Lead, then Senior), so it
+          is an approximation, not who actually reports to whom.
           {tree.cycleIds.length ? (
             <>
               {" "}
               <ManagementChip tone="red">
-                {tree.cycleIds.length} reporting chakkar
+                {tree.cycleIds.length} reporting loops
               </ManagementChip>{" "}
-              — do log ek doosre ko report kar rahe hain; unki line tod kar
-              unhe upar rakh diya hai.
+              — two people report to each other; their line has been cut and
+              they sit at the top.
             </>
           ) : null}
         </>
@@ -269,8 +269,8 @@ export function ManagementOrgChartScreen({
                 fontSize: 13,
               }}
             >
-              Kisi employee ka <b>Reporting manager</b> field bhara hua nahi
-              hai, isliye sab log sabse upar dikh rahe hain.{" "}
+              No employee has a <b>Reporting manager</b> filled in, so everyone
+              shows at the top. Fill that field in on{" "}
               <Button
                 type="link"
                 style={{ padding: 0 }}
@@ -278,11 +278,11 @@ export function ManagementOrgChartScreen({
               >
                 Employees → Add Details
               </Button>{" "}
-              me wo field bhar dein, chart khud ban jayega.
+              and the chart builds itself.
             </div>
           ) : null}
           <div style={{ color: c.textTertiary, fontSize: 12.5, marginBottom: 10 }}>
-            {tree.roots.length} sabse upar · {countTree(tree.roots)} log
+            {tree.roots.length} at the top · {countTree(tree.roots)} people
           </div>
           {tree.roots.map((root) => (
             <div

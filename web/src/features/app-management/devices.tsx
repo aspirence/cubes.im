@@ -83,15 +83,15 @@ const DEVICE_STATUS: Record<string, { label: string; tone: Tone }> = {
   error: { label: "Error", tone: "amber" },
 };
 
-/** `2 ghante pehle` — last sync kitna purana hai. */
+/** `2 hr ago` — how old the last sync is. */
 function sinceText(iso: string | null | undefined): string {
   if (!iso) return "never";
   const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
-  if (mins < 1) return "abhi";
-  if (mins < 60) return `${mins} minute pehle`;
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins} min ago`;
   const hrs = Math.round(mins / 60);
-  if (hrs < 24) return `${hrs} ghante pehle`;
-  return `${Math.round(hrs / 24)} din pehle`;
+  if (hrs < 24) return `${hrs} hr ago`;
+  return `${Math.round(hrs / 24)} days ago`;
 }
 
 function stamp(iso: string | null | undefined): string {
@@ -229,28 +229,28 @@ export function ManagementDevicesScreen({
   const onTest = (d: ManagementDevice) => {
     const ok = d.status === "online";
     modal.info({
-      title: ok ? "Connection theek hai" : "Could not reach the device",
+      title: ok ? "The connection looks fine" : "Could not reach the device",
       content: ok ? (
         <>
           <p>
-            <b>{d.name}</b> abhi online mark hai, aur aaj iske{" "}
-            {punchesOf(d.id)} punch aaye hain.
+            <b>{d.name}</b> is marked online, and {punchesOf(d.id)} punches have
+            come in from it today.
           </p>
           <p style={{ color: c.textTertiary }}>
-            Dhyan rahe: yeh app ke andar ka status hai. Asli machine tabhi ping
-            hogi jab wo is app ke punch URL par post karegi — wo URL neeche
-            &quot;How to connect a device&quot; me hai.
+            Keep in mind: this is the status inside this app. The machine itself
+            only reports in when it posts to this app&apos;s punch URL — that URL
+            is under &quot;How to connect a device&quot; below.
           </p>
         </>
       ) : (
         <>
           <p>
-            <b>{d.name}</b> ka status{" "}
-            <b>{DEVICE_STATUS[d.status]?.label ?? d.status}</b> hai.
+            <b>{d.name}</b> is{" "}
+            <b>{DEVICE_STATUS[d.status]?.label ?? d.status}</b>.
           </p>
           <p style={{ color: c.textTertiary }}>
-            Device ka power aur network dekhein, phir Edit se status Online kar
-            dein.
+            Check the device&apos;s power and network, then set it to Online from
+            Edit.
           </p>
         </>
       ),
@@ -260,7 +260,7 @@ export function ManagementDevicesScreen({
   const onDelete = (d: ManagementDevice) => {
     modal.confirm({
       title: "Delete this device?",
-      content: `${d.name} ke saath iske enrollments bhi hat jayenge. Is device se aaye purane punch rahenge, par unka device khali ho jayega.`,
+      content: `${d.name} and its enrolments both go. Punches that already came from this device stay, but they will no longer name a device.`,
       okText: "Delete",
       okButtonProps: { danger: true },
       onOk: async () => {
@@ -309,7 +309,7 @@ export function ManagementDevicesScreen({
           tint={c.amber}
           tintSoft={c.amberSoft}
           value={punchesToday}
-          label="Aaj ke Punches"
+          label="Punches Today"
         />
       </div>
 
@@ -318,10 +318,10 @@ export function ManagementDevicesScreen({
         subtitle={`${(devices ?? []).length} device registered · ${online} online`}
         note={
           <>
-            Asli machine jodne ke liye device ke menu me{" "}
-            <b>Comm → Cloud Server (ADMS)</b> me neeche diya URL daalein, aur
-            yahan wahi <b>serial number</b> likhein jo device ke{" "}
-            <b>Info → Device Info</b> me dikhta hai.
+            To connect a real machine, put the URL below into{" "}
+            <b>Comm → Cloud Server (ADMS)</b> in the device&apos;s menu, and enter
+            here the same <b>serial number</b> the device shows under{" "}
+            <b>Info → Device Info</b>.
           </>
         }
         actions={
@@ -439,7 +439,7 @@ export function ManagementDevicesScreen({
                       ? row("MAC", <code style={{ fontSize: 12 }}>{d.mac}</code>)
                       : null}
                     {row("Enrolled", `${enrolledOn(d.id)} / ${d.capacity} fingers`)}
-                    {row("Aaj ke punches", punchesOf(d.id))}
+                    {row("Punches today", punchesOf(d.id))}
                     {row(
                       "Last sync",
                       <Tooltip title={stamp(d.last_sync_at)}>
@@ -468,7 +468,7 @@ export function ManagementDevicesScreen({
                     <Tooltip
                       title={
                         d.push_token_set_at
-                          ? `Token bana hua hai — ${stamp(d.push_token_set_at)}`
+                          ? `Token created — ${stamp(d.push_token_set_at)}`
                           : "This device has no token yet, so it cannot post punches."
                       }
                     >
@@ -497,20 +497,20 @@ export function ManagementDevicesScreen({
 
       <ManagementCard
         title="How to connect a device"
-        subtitle="Char step — ek baar ka kaam"
+        subtitle="Four steps — a one-time job"
       >
         <div style={{ padding: "4px 18px 18px" }}>
           <ol style={{ color: c.textSecondary, lineHeight: 1.9, paddingLeft: 20 }}>
             <li>
-              <b>Device par:</b> Menu → Comm → Cloud Server / ADMS. Server
-              address me neeche wala URL daal dein.
+              <b>On the device:</b> Menu → Comm → Cloud Server / ADMS. Put the
+              URL below into the server address.
             </li>
             <li>
-              <b>Yahan par:</b> upar &quot;Add device&quot; se wahi serial
-              number register karein jo machine dikhati hai.
+              <b>Here:</b> use &quot;Add device&quot; above to register the same
+              serial number the machine shows.
             </li>
             <li>
-              <b>Employees:</b>{" "}
+              <b>Employees:</b> On{" "}
               <Button
                 type="link"
                 style={{ padding: 0 }}
@@ -518,12 +518,12 @@ export function ManagementDevicesScreen({
               >
                 Fingerprint Enrollment
               </Button>{" "}
-              par har employee ka <b>Enroll ID</b> wahi rakhein jo device ke
-              andar uska user id hai.
+              , keep every employee&apos;s <b>Enroll ID</b> the same as their user
+              id inside the device.
             </li>
             <li>
-              <b>Token:</b> device ko Edit karke &quot;Push token&quot; banayein
-              — wahi token device ke request header me jata hai.
+              <b>Token:</b> edit the device and make a &quot;Push token&quot; —
+              that token is what goes in the device&apos;s request header.
             </li>
           </ol>
           <Typography.Paragraph
@@ -540,7 +540,7 @@ export function ManagementDevicesScreen({
             }}
           >
             {`POST ${endpoint}
-x-device-token: <device ka push token>
+x-device-token: <the device's push token>
 
 {
   "serial": "${sampleSerial}",
@@ -556,14 +556,14 @@ x-device-token: <device ka push token>
               onClick={() => {
                 const full = `${window.location.origin}${endpoint}`;
                 void navigator.clipboard?.writeText(full);
-                message.success(`Copy ho gaya: ${full}`);
+                message.success(`Copied: ${full}`);
               }}
             >
-              Poora URL copy karein
+              Copy the full URL
             </Button>
             <span style={{ color: c.textTertiary, fontSize: 12.5 }}>
-              Duplicate punch, IN/OUT, late aur break ka hisaab app khud karti
-              hai — device ko bas yeh payload bhejna hai.
+              Duplicate punches, IN/OUT, late and break are all worked out by the
+              app — the device only has to send this payload.
             </span>
           </div>
         </div>
@@ -743,7 +743,7 @@ function DeviceModal({
                 );
                 return dup
                   ? Promise.reject(
-                      new Error(`Yeh serial pehle se ${dup.name} par hai.`),
+                      new Error(`That serial already belongs to ${dup.name}.`),
                     )
                   : Promise.resolve();
               },
@@ -882,18 +882,18 @@ function DeviceTokenModal({
       width={560}
       title={`Push token — ${device.name}`}
       onCancel={onClose}
-      footer={<Button onClick={onClose}>Band karein</Button>}
+      footer={<Button onClick={onClose}>Close</Button>}
       destroyOnHidden
     >
       <p style={{ marginTop: 0, color: c.textSecondary }}>
-        Machine ke paas login nahi hota, isliye uski pehchan yeh token hai.
-        Database me sirf iska hash rakha jata hai —{" "}
-        <b>token sirf ek baar dikhega</b>. Naya banaya to purana usi waqt kaam
-        karna band kar dega.
+        A machine has no login, so this token is how it says who it is. Only a
+        hash of it is kept in the database —{" "}
+        <b>the token is shown once</b>. Make a new one and the old one stops
+        working that moment.
       </p>
       <p style={{ color: c.textTertiary, fontSize: 12.5 }}>
         {device.push_token_set_at
-          ? `Abhi ka token ${stamp(device.push_token_set_at)} ko bana tha.`
+          ? `The current token was made on ${stamp(device.push_token_set_at)}.`
           : "This device has no token yet."}
       </p>
 
@@ -916,8 +916,8 @@ function DeviceTokenModal({
 
       <Button type="primary" loading={busy} onClick={mint}>
         {device.push_token_set_at || token
-          ? "Naya token banayein"
-          : "Token banayein"}
+          ? "Make a new token"
+          : "Make a token"}
       </Button>
 
       <div
@@ -929,7 +929,7 @@ function DeviceTokenModal({
           fontSize: 12.5,
         }}
       >
-        Device ke ADMS/Cloud Server setup me yeh URL aur header dein:
+        Give the device this URL and header in its ADMS/Cloud Server setup:
         <pre
           style={{
             background: c.bg,
@@ -941,8 +941,8 @@ function DeviceTokenModal({
             whiteSpace: "pre-wrap",
           }}
         >{`POST ${endpoint}
-x-device-token: <upar wala token>
-{ "serial": "${device.serial}", "userId": "<device ka user id>",
+x-device-token: <the token above>
+{ "serial": "${device.serial}", "userId": "<the device's user id>",
   "time": "<ISO time>", "method": "finger", "dir": "auto" }`}</pre>
       </div>
     </Modal>
@@ -1087,7 +1087,7 @@ export function ManagementEnrollmentScreen({
     if (!row.record) return;
     modal.confirm({
       title: "Delete this enrollment?",
-      content: `${row.employee.name} ka enroll id ${row.record.enroll_id} is device se hat jayega. Is id se aane wale naye punch kisi ke naam nahi chadhenge.`,
+      content: `${row.employee.name}'s enroll id ${row.record.enroll_id} goes from this device. New punches arriving under that id will not land on anyone.`,
       okText: "Delete",
       okButtonProps: { danger: true },
       onOk: async () => {
@@ -1254,9 +1254,9 @@ export function ManagementEnrollmentScreen({
         count={rows.length}
         note={
           <>
-            <b>Enroll ID</b> wahi number hona chahiye jo device ke andar us
-            employee ka user id hai. Punch aane par app isi se employee
-            pehchanta hai — galat hua to punch kisi aur ke naam chadh jayega.
+            <b>Enroll ID</b> has to be the same number as that employee&apos;s
+            user id inside the device. It is how the app tells whose punch is
+            whose — get it wrong and the punch lands on someone else.
           </>
         }
         actions={
@@ -1336,9 +1336,9 @@ export function ManagementEnrollmentScreen({
       >
         {noDevices ? (
           <div style={{ padding: "18px 18px 0" }}>
-            <ManagementChip tone="amber">Koi device nahi</ManagementChip>{" "}
+            <ManagementChip tone="amber">No devices yet</ManagementChip>{" "}
             <span style={{ color: c.textSecondary, fontSize: 13 }}>
-              Enrollment ek device par hota hai — pehle{" "}
+              Enrolment happens on a device — first register a machine under{" "}
               <Button
                 type="link"
                 style={{ padding: 0 }}
@@ -1346,7 +1346,7 @@ export function ManagementEnrollmentScreen({
               >
                 Biometric Devices
               </Button>{" "}
-              par machine register karein.
+              .
             </span>
           </div>
         ) : null}
@@ -1387,7 +1387,7 @@ export function ManagementEnrollmentScreen({
               const n = await bulkEnroll.mutateAsync({ deviceId, employeeIds });
               message.success(
                 n
-                  ? `${n} employee ko enroll id mil gaya. Finger device par alag se lena hoga.`
+                  ? `${n} employees now have an enroll id. The finger still has to be taken on the device.`
                   : "Everyone already has an id on this device.",
               );
               setBulking(false);
@@ -1550,9 +1550,9 @@ function BulkEnrollModal({
       destroyOnHidden
     >
       <p style={{ marginTop: 0, color: c.textTertiary }}>
-        Yeh sirf <b>enroll id</b> deta hai — id device par mojood highest ke
-        aage se chalti hai. Finger machine par alag se lena hoga, uske baad har
-        row me &quot;Enrolled&quot; mark kar dein.
+        This only hands out an <b>enroll id</b> — the numbering carries on from
+        the highest already on the device. The finger still has to be taken on
+        the machine, and each row marked &quot;Enrolled&quot; afterwards.
       </p>
       <Form
         form={form}
@@ -1571,14 +1571,14 @@ function BulkEnrollModal({
             options={devices.map((d) => ({ value: d.id, label: d.name }))}
           />
         </Form.Item>
-        <Form.Item name="who" label="Kinko">
+        <Form.Item name="who" label="Who">
           <Select
             options={[
               {
                 value: "pending",
-                label: `Sirf jinka enrollment pending hai (${pendingIds.length})`,
+                label: `Only those still pending (${pendingIds.length})`,
               },
-              { value: "all", label: `Saare employees (${allIds.length})` },
+              { value: "all", label: `All employees (${allIds.length})` },
             ]}
           />
         </Form.Item>

@@ -116,8 +116,8 @@ export function PunchModal({
       destroyOnHidden
     >
       <p style={{ marginTop: 0, opacity: 0.7 }}>
-        Device se aaya punch, ya HR ki manual entry. Record me yeh{" "}
-        <b>manual</b> likha jayega — device ka naam le kar nahi.
+        A punch from a device, or an entry HR made by hand. The record will say{" "}
+        <b>manual</b> rather than naming a device.
       </p>
       <Form
         form={form}
@@ -202,7 +202,7 @@ export function PunchModal({
         <Form.Item
           name="direction"
           label="Direction"
-          extra={`Auto me app khud tay karta hai. Duplicate window abhi ${dupWindow} second hai.`}
+          extra={`On Auto the app decides. The duplicate window is ${dupWindow} seconds right now.`}
         >
           <Select
             options={[
@@ -302,7 +302,7 @@ export function ManagementPunchLogScreen() {
   const onDelete = (p: ManagementPunchWithRefs) => {
     modal.confirm({
       title: "Delete this punch?",
-      content: `${p.employee?.name ?? "Is employee"} ka ${dayjs(p.punched_at).format("hh:mm A")} wala punch hat jayega, aur us din ke working hours dobara banenge.`,
+      content: `The ${dayjs(p.punched_at).format("hh:mm A")} punch for ${p.employee?.name ?? "this employee"} goes, and that day's working hours are worked out again.`,
       okText: "Delete",
       okButtonProps: { danger: true },
       onOk: async () => {
@@ -336,7 +336,7 @@ export function ManagementPunchLogScreen() {
         p.employee ? (
           <TwoLine title={p.employee.name} sub={p.employee.emp_code} />
         ) : (
-          <span style={{ color: c.textTertiary }}>hata diya gaya</span>
+          <span style={{ color: c.textTertiary }}>deleted</span>
         ),
     },
     {
@@ -433,13 +433,13 @@ export function ManagementPunchLogScreen() {
 
       <ManagementCard
         title="Live Punch Log"
-        subtitle={`${(punches ?? []).length} punches on ${date.format("DD MMM YYYY")}${isToday ? " (aaj)" : ""}`}
+        subtitle={`${(punches ?? []).length} punches on ${date.format("DD MMM YYYY")}${isToday ? " (today)" : ""}`}
         count={rows.length}
         note={
           <>
-            Device se aaya har punch yahan girta hai, aur isi se attendance
-            banti hai. Page khula rehne par naya punch khud dikh jata hai —
-            refresh ki zaroorat nahi.
+            Every punch a device sends lands here, and attendance is built from
+            it. Leave this page open and new punches appear on their own — no
+            refresh needed.
           </>
         }
         actions={
@@ -752,7 +752,7 @@ export function ManagementDeviceSettingsScreen() {
       okText: "Default lagao",
       onOk: () => {
         form.setFieldsValue(SETTING_FALLBACK);
-        message.info("Default values form me aa gayi — Save dabana baaki hai.");
+        message.info("The defaults are in the form — Save still has to be pressed.");
       },
     });
   };
@@ -760,8 +760,8 @@ export function ManagementDeviceSettingsScreen() {
   const onClearPunches = () => {
     modal.confirm({
       title: "Clear every punch?",
-      content: `Aaj ke ${todayPunches?.length ?? 0} samet is team ke saare punch records hat jayenge. Dashboard ka check-in / check-out khali ho jayega aur attendance dobara banegi.`,
-      okText: "Mita do",
+      content: `Every punch record for this team goes, including today's ${todayPunches?.length ?? 0}. The dashboard check-in / check-out empties and attendance is built again.`,
+      okText: "Clear",
       okButtonProps: { danger: true },
       onOk: async () => {
         try {
@@ -846,7 +846,7 @@ export function ManagementDeviceSettingsScreen() {
                 </Form.Item>
                 <Form.Item
                   name="auto_checkout_hours"
-                  label="Auto check-out (ghante)"
+                  label="Auto check-out (hours)"
                   style={{ flex: 1 }}
                   rules={[{ required: true, message: "A value is needed." }]}
                 >
@@ -959,9 +959,9 @@ export function ManagementDeviceSettingsScreen() {
               <Form.Item
                 name="push_url"
                 label="Push URL"
-                extra="Device ke menu me yahi URL jata hai: Comm → Cloud Server (ADMS)."
+                extra="This is the URL that goes in the device menu: Comm → Cloud Server (ADMS)."
               >
-                <Input placeholder={`https://aapka-domain${endpoint}`} />
+                <Input placeholder={`https://your-domain${endpoint}`} />
               </Form.Item>
               <Typography.Paragraph
                 style={{
@@ -976,7 +976,7 @@ export function ManagementDeviceSettingsScreen() {
                 }}
               >
                 {`POST ${endpoint}
-x-device-token: <device ka push token>
+x-device-token: <the device's push token>
 
 {
   "serial": "${sampleSerial}",
@@ -992,10 +992,10 @@ x-device-token: <device ka push token>
                 onClick={() => {
                   const full = `${window.location.origin}${endpoint}`;
                   void navigator.clipboard?.writeText(full);
-                  message.success(`Copy ho gaya: ${full}`);
+                  message.success(`Copied: ${full}`);
                 }}
               >
-                Poora URL copy karein
+                Copy the full URL
               </Button>
             </div>
           </div>
@@ -1027,7 +1027,7 @@ x-device-token: <device ka push token>
                 Saare punch records mitayein
               </Button>
               <span style={{ color: c.textTertiary, fontSize: 12.5 }}>
-                {todayPunches?.length ?? 0} punch aaj
+                {todayPunches?.length ?? 0} punches today
               </span>
             </div>
           </div>
